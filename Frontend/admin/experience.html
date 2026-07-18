@@ -1,0 +1,48 @@
+{% extends "admin/base.html" %} {% block title %}Kelola Pengalaman Admin{%
+endblock %} {% block content %}
+<div
+  class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom"
+>
+  <h1 class="h2">Kelola Pengalaman (Experience)</h1>
+  <button class="btn btn-success btn-sm px-3">+ Tambah Pengalaman Baru</button>
+</div>
+
+<!-- Tabel Daftar Pengalaman -->
+<div class="card shadow-sm border-0 mt-4">
+  <div class="card-body p-4">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th style="width: 5%">No</th>
+            <th style="width: 25%">Posisi / Judul</th>
+            <th style="width: 25%">Perusahaan / Organisasi</th>
+            <th style="width: 15%">Tahun</th>
+            <th style="width: 30%">Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for exp in experiences %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td class="fw-bold">{{ exp.title }}</td>
+            <td>{{ exp.company }}</td>
+            <td><span class="badge bg-secondary">{{ exp.year }}</span></td>
+            <td>
+              <button class="btn btn-warning btn-sm me-1">Edit</button>
+              <button class="btn btn-danger btn-sm">Hapus</button>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="5" class="text-center text-muted py-4">
+              Belum ada data pengalaman.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

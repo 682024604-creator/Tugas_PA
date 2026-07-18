@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Dashboard Admin{% endblock %}</title>
+    <!-- Hubungkan ke CSS Utama Admin -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/dashboard.css') }}" />
+    <!-- FontAwesome untuk Icon Modern -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /> {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    <div class="dashboard-wrapper">
+        <!-- 1. SIDEBAR INDUK -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-user-gear"></i>
+                <span>Porto Admin</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="{% if request.endpoint == 'admin_dashboard.dashboard' %}active{% endif %}">
+                    <a href="{{ url_for('admin_dashboard.dashboard') }}">
+                        <i class="fa-solid fa-chart-line"></i> Dashboard
+                    </a>
+                </li>
+                <li class="{% if request.endpoint == 'admin_dashboard.profile' %}active{% endif %}">
+                    <a href="{{ url_for('admin_dashboard.profile') }}">
+                        <i class="fa-solid fa-user"></i> Ubah Profil
+                    </a>
+                </li>
+                <li class="{% if request.endpoint == 'admin_dashboard.skills' %}active{% endif %}">
+                    <a href="{{ url_for('admin_dashboard.skills') }}">
+                        <i class="fa-solid fa-code"></i> Kelola Skills
+                    </a>
+                </li>
+                <li class="{% if request.endpoint == 'admin_dashboard.experience' %}active{% endif %}">
+                    <a href="{{ url_for('admin_dashboard.experience') }}">
+                        <i class="fa-solid fa-briefcase"></i> Pengalaman
+                    </a>
+                </li>
+                <li class="{% if request.endpoint == 'admin_dashboard.projects' %}active{% endif %}">
+                    <a href="{{ url_for('admin_dashboard.projects') }}">
+                        <i class="fa-solid fa-tasks"></i> Project
+                    </a>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="{{ url_for('admin_login.logout') }}" class="btn-logout">
+                    <i class="fa-solid fa-right-from-bracket"></i> Keluar
+                </a>
+            </div>
+        </aside>
+
+        <!-- 2. MAIN CONTENT AREA -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="welcome-text">
+                    <h2>Selamat Datang, {{ session['username'] }}! 👋</h2>
+                    <p>Hak Akses: <strong>{{ session['role'] }}</strong></p>
+                </div>
+                <div class="header-action">
+                    <a href="/" target="_blank" class="btn-view-site">
+                        <i class="fa-solid fa-globe"></i> Lihat Website
+                    </a>
+                </div>
+            </header>
+
+            <!-- Menampilkan Flash Message Global -->
+            {% with messages = get_flashed_messages(with_categories=true) %} {% if messages %} {% for category, message in messages %}
+            <div class="alert-success-dashboard">
+                <i class="fa-solid fa-circle-check"></i> {{ message }}
+            </div>
+            {% endfor %} {% endif %} {% endwith %}
+
+            <!-- Bagian Konten yang Berganti-ganti secara Dinamis -->
+            <div class="content-body">{% block content %}{% endblock %}</div>
+        </main>
+    </div>
+
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

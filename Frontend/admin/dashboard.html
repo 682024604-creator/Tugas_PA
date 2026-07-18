@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Porto Admin</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- ================= STYLE INTERNAL (CSS BELUM DIPISAH) ================= -->
+    <style>
+        body {
+            background-color: #f4f6f9;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+        /* Sidebar Styling */
+        
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: #1e293b;
+            color: #ffffff;
+            padding-top: 20px;
+            z-index: 100;
+        }
+        
+        .sidebar-brand {
+            padding: 10px 25px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 0 15px;
+        }
+        
+        .sidebar-link {
+            color: #94a3b8;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-link:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+        }
+        
+        .sidebar-link.active {
+            background-color: #2563eb;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+        
+        .btn-keluar-sidebar {
+            position: absolute;
+            bottom: 20px;
+            left: 15px;
+            right: 15px;
+            background-color: #dc3545;
+            color: white;
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        /* Main Content Layout */
+        
+        .main-content {
+            margin-left: 260px;
+            padding: 40px;
+        }
+        
+        .top-header {
+            background: #ffffff;
+            padding: 20px 40px;
+            margin-left: 260px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        /* Dashboard Component Cards */
+        
+        .stat-card {
+            background: #ffffff;
+            border: none;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-card h3 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #2563eb;
+            margin-bottom: 5px;
+        }
+        /* Form Focus */
+        
+        .form-control:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25);
+        }
+        /* Hover Effect untuk Card */
+        
+        .skill-admin-card {
+            background: #ffffff;
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+            width: 260px;
+            transition: transform 0.2s ease;
+        }
+        
+        .skill-admin-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .experience-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .experience-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .project-card-custom {
+            transition: transform 0.2s ease;
+        }
+        
+        .project-card-custom:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ================= SIDEBAR KIRI ================= -->
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <i class="fa-solid fa-shield-halved text-primary"></i>
+            <span>Porto Admin</span>
+        </div>
+        <div class="sidebar-menu">
+            <a href="#" class="sidebar-link active" data-target="content-dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</a
+        >
+        <a href="#" class="sidebar-link" data-target="content-profil"
+          ><i class="fa-solid fa-user-gear"></i> Ubah Profil</a
+        >
+        <a href="#" class="sidebar-link" data-target="content-skills"
+          ><i class="fa-solid fa-code"></i> Kelola Skills</a
+        >
+        <a href="#" class="sidebar-link" data-target="content-pengalaman"
+          ><i class="fa-solid fa-briefcase"></i> Pengalaman</a
+        >
+        <a href="#" class="sidebar-link" data-target="content-project"
+          ><i class="fa-solid fa-folder-open"></i> Project</a
+        >
+      </div>
+      <a href="/logout" class="btn-keluar-sidebar"
+        ><i class="fa-solid fa-right-from-bracket"></i> Keluar</a
+      >
+    </div>
+
+    <!-- ================= TOP HEADER ================= -->
+    <div class="top-header">
+      <div>
+        <h5 class="m-0 fw-bold">Selamat Datang, admin! 👋</h5>
+        <small class="text-muted"
+          >Hak Akses:
+          <span class="badge bg-light text-primary">admin</span></small
+        >
+      </div>
+      <a
+        href="/"
+        target="_blank"
+        class="btn btn-primary px-4"
+        style="border-radius: 50px"
+        ><i class="fa-solid fa-globe"></i> Lihat Website</a
+      >
+    </div>
+
+    <!-- ================= KONTEN UTAMA (SEBELAH KANAN) ================= -->
+    <div class="main-content">
+      <!-- TAB 1: DASHBOARD UTAMA -->
+      <div id="content-dashboard" class="admin-tab-content">
+        <h2 class="mb-4 fw-bold">Dashboard</h2>
+        <div class="row g-4 mb-5">
+          <div class="col-md-3">
+            <div class="stat-card">
+              <h3>4</h3>
+              <p class="text-muted m-0 fw-medium">Total Skills</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card">
+              <h3>2</h3>
+              <p class="text-muted m-0 fw-medium">Pengalaman</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card">
+              <h3>2</h3>
+              <p class="text-muted m-0 fw-medium">Project</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-card">
+              <h3>5</h3>
+              <p class="text-muted m-0 fw-medium">Pesan Masuk</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card p-4 border-0 shadow-sm" style="border-radius: 15px">
+          <h5 class="fw-bold mb-3">Aktivitas Terbaru</h5>
+          <ul class="list-group list-group-flush">
+            <li
+              class="list-group-item d-flex justify-content-between align-items-center px-0"
+            >
+              Skills diperbarui <span class="text-muted small">2 jam lalu</span>
+            </li>
+            <li
+              class="list-group-item d-flex justify-content-between align-items-center px-0"
+            >
+              Profil diedit <span class="text-muted small">1 hari lalu</span>
+            </li>
+            <li
+              class="list-group-item d-flex justify-content-between align-items-center px-0"
+            >
+              Project baru ditambahkan
+              <span class="text-muted small">3 hari lalu</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- TAB 2: UBAH PROFIL -->
+      <div id="content-profil" class="admin-tab-content" style="display: none">
+        <h2 class="mb-4 fw-bold">Ubah Profil</h2>
+        <div
+          class="card p-4 border-0 shadow-sm"
+          style="max-width: 750px; border-radius: 15px"
+        >
+          <form id="form-ubah-profil">
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Nama Lengkap</label
+              ><input
+                type="text"
+                class="form-control text-muted"
+                name="nama"
+                value="Abraham Wasanggai"
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Jabatan / Role</label
+              ><input
+                type="text"
+                class="form-control text-muted"
+                name="jabatan"
+                value="Junior Web Developer & Data Analyst"
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Email</label
+              ><input
+                type="email"
+                class="form-control text-muted"
+                name="email"
+                value="abraham.wasanggai@email.com"
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">No. Telepon</label
+              ><input
+                type="text"
+                class="form-control text-muted"
+                name="telepon"
+                value="+62 812-3456-7890"
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Lokasi</label
+              ><input
+                type="text"
+                class="form-control text-muted"
+                name="lokasi"
+                value="Manokwari, Papua Barat"
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Bio</label
+              ><textarea class="form-control text-muted" name="bio" rows="4">
+Saya mahasiswa IT yang senang mempelajari dunia web development...</textarea
+              >
+            </div>
+            <button
+              type="submit"
+              class="btn btn-primary px-4"
+              style="border-radius: 50px"
+            >
+              Simpan Perubahan
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 3: KELOLA SKILLS (PERSIS SEPERTI PORTFOLIO) -->
+      <div id="content-skills" class="admin-tab-content" style="display: none">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="fw-bold m-0 text-dark">Keahlian</h2>
+          <button
+            class="btn btn-success px-4"
+            onclick="bukaModalTambah('skill')"
+            style="border-radius: 50px"
+          >
+            <i class="fa-solid fa-plus"></i> Tambah Skill
+          </button>
+        </div>
+
+        <div class="d-flex justify-content-start gap-4 flex-wrap">
+          {% for s in skills %}
+          <div
+            class="card skill-admin-card text-center p-4 shadow-sm border-0 position-relative d-flex flex-column"
+            style="min-height: 320px"
+          >
+            <!-- Box Ikon dengan Background Soft -->
+            <div
+              class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+              style="width: 80px; height: 80px; border-radius: 18px; 
+                                {% if 'html' in s.nama_skill|lower or 'css' in s.nama_skill|lower %}
+                                    background-color: #fff5f5; color: #e34f26;
+                                {% elif 'javascript' in s.nama_skill|lower or 'js' in s.nama_skill|lower %}
+                                    background-color: #fefdf0; color: #f7df1e;
+                                {% elif 'python' in s.nama_skill|lower %}
+                                    background-color: #f0f4f9; color: #3776ab;
+                                {% else %}
+                                    background-color: #f0f7ff; color: #007acc;
+                                {% endif %}"
+            >
+              <span style="font-size: 2.5rem">
+                {% if 'html' in s.nama_skill|lower or 'css' in
+                s.nama_skill|lower %}
+                <i class="fa-brands fa-html5"></i>
+                {% elif 'javascript' in s.nama_skill|lower or 'js' in
+                s.nama_skill|lower %}
+                <i class="fa-brands fa-js"></i>
+                {% elif 'python' in s.nama_skill|lower %}
+                <i class="fa-brands fa-python"></i>
+                {% else %}
+                <i class="fa-solid fa-code"></i>
+                {% endif %}
+              </span>
+            </div>
+
+            <!-- Judul Skill (Warna dinamis) -->
+            <h5
+              class="fw-bold mb-2"
+              style="{% if 'html' in s.nama_skill|lower or 'css' in s.nama_skill|lower %}
+                                    color: #e34f26;
+                                {% elif 'javascript' in s.nama_skill|lower or 'js' in s.nama_skill|lower %}
+                                    color: #d2b200;
+                                {% elif 'python' in s.nama_skill|lower %}
+                                    color: #2b5b84;
+                                {% else %}
+                                    color: #007acc;
+                                {% endif %}"
+            >
+              {{ s.nama_skill }}
+            </h5>
+
+            <p
+              class="small text-muted mb-4 flex-grow-1"
+              style="font-size: 0.9rem; line-height: 1.5"
+            >
+              {{ s.deskripsi }}
+            </p>
+
+            <!-- Tombol Edit di bagian bawah Card -->
+            <button
+              class="btn btn-outline-primary btn-sm px-4 w-100 mt-auto"
+              onclick="bukaModalEdit('skill', {{ s.id }})"
+              style="border-radius: 50px"
+            >
+              Edit Skill
+            </button>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- TAB 4: PENGALAMAN -->
+      <div
+        id="content-pengalaman"
+        class="admin-tab-content"
+        style="display: none"
+      >
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="fw-bold m-0 text-dark">Pengalaman</h2>
+          <button
+            class="btn btn-success px-4"
+            onclick="bukaModalTambah('pengalaman')"
+            style="border-radius: 50px"
+          >
+            <i class="fa-solid fa-plus"></i> Tambah Pengalaman
+          </button>
+        </div>
+
+        {% for e in experiences %}
+        <div
+          class="card experience-card p-4 shadow-sm mb-3 border-0 d-flex flex-row justify-content-between align-items-center"
+          style="border-radius: 20px; background: #ffffff"
+        >
+          <div class="d-flex align-items-center gap-4">
+            <div
+              class="d-flex align-items-center justify-content-center"
+              style="
+                width: 60px;
+                height: 60px;
+                background-color: #f0f7ff;
+                color: #2563eb;
+                border-radius: 15px;
+                font-size: 1.5rem;
+              "
+            >
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <div>
+              <span
+                class="badge bg-light text-primary border px-3 py-1 mb-2"
+                style="border-radius: 50px; font-weight: 600"
+                >{{ e.tahun }}</span
+              >
+              <h4 class="fw-bold m-0 text-dark" style="font-size: 1.25rem">
+                {{ e.judul }}
+              </h4>
+              <p class="text-muted m-0 small mt-1">
+                <i class="fa-solid fa-tags me-1"></i> {{ e.tipe }}
+              </p>
+            </div>
+          </div>
+          <button
+            class="btn btn-outline-primary px-4"
+            onclick="bukaModalEdit('pengalaman', {{ e.id }})"
+            style="border-radius: 50px"
+          >
+            Edit
+          </button>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- TAB 5: PROJECT -->
+      <div id="content-project" class="admin-tab-content" style="display: none">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h2 class="fw-bold m-0 text-dark">Project</h2>
+          <button
+            class="btn btn-success px-4"
+            onclick="bukaModalTambah('project')"
+            style="border-radius: 50px"
+          >
+            <i class="fa-solid fa-plus"></i> Tambah Project
+          </button>
+        </div>
+
+        {% for p in projects %}
+        <div
+          class="card project-card-custom p-4 shadow-sm mb-3 border-0 d-flex flex-row justify-content-between align-items-center"
+          style="border-radius: 20px; background: #ffffff"
+        >
+          <div class="d-flex align-items-center gap-4">
+            <div
+              class="d-flex align-items-center justify-content-center"
+              style="width: 60px; height: 60px; border-radius: 15px; font-size: 1.8rem;
+                                {% if 'web' in p.nama_project|lower or 'html' in p.tags|lower %}
+                                    background-color: #eef2ff; color: #4f46e5;
+                                {% else %}
+                                    background-color: #f0fdf4; color: #16a34a;
+                                {% endif %}"
+            >
+              {% if 'web' in p.nama_project|lower or 'html' in p.tags|lower %}
+              <i class="fa-solid fa-earth-americas"></i>
+              {% else %}
+              <i class="fa-solid fa-chart-simple"></i>
+              {% endif %}
+            </div>
+            <div>
+              <h4 class="fw-bold m-0 mb-2 text-dark" style="font-size: 1.25rem">
+                {{ p.nama_project }}
+              </h4>
+              <div class="d-flex gap-2 flex-wrap">
+                {% for tag in p.tags.split(',') %}
+                <span
+                  class="badge bg-light text-secondary border px-2 py-1"
+                  style="font-size: 0.75rem"
+                  >{{ tag.strip() }}</span
+                >
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+          <button
+            class="btn btn-outline-primary px-4"
+            onclick="bukaModalEdit('project', {{ p.id }})"
+            style="border-radius: 50px"
+          >
+            Edit
+          </button>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- ================= MODAL POP-UP BOOTSTRAP FOR CRUD ================= -->
+    <div class="modal fade" id="modalEditCrud" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: 20px; border: none">
+          <div class="modal-header border-0 px-4 pt-4">
+            <h5 class="modal-title fw-bold" id="modalTitle">Edit Data</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <form id="form-modal-crud">
+            <div class="modal-body px-4" id="modalBodyDynamic">
+              <!-- Konten Form Dinamis diisi lewat JS -->
+            </div>
+            <div class="modal-footer border-0 px-4 pb-4">
+              <button
+                type="button"
+                class="btn btn-light px-4"
+                data-bs-dismiss="modal"
+                style="border-radius: 50px"
+              >
+                Batal
+              </button>
+              <button
+                type="submit"
+                class="btn btn-primary px-4"
+                style="border-radius: 50px"
+              >
+                Simpan
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- TAB CLICKS & AJAX CRUD HANDLER -->
+    <script>
+      // Tab Switcher Logic
+      document.querySelectorAll(".sidebar-link").forEach((link) => {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          document
+            .querySelectorAll(".sidebar-link")
+            .forEach((l) => l.classList.remove("active"));
+          this.classList.add("active");
+
+          document
+            .querySelectorAll(".admin-tab-content")
+            .forEach((content) => (content.style.display = "none"));
+          const targetId = this.getAttribute("data-target");
+          document.getElementById(targetId).style.display = "block";
+        });
+      });
+
+      // CRUD Modal Handler
+      const crudModal = new bootstrap.Modal(
+        document.getElementById("modalEditCrud"),
+      );
+      const formModal = document.getElementById("form-modal-crud");
+      let currentType = "";
+      let currentAction = "add"; // Menentukan apakah sedang 'add' atau 'edit'
+
+      // FUNGSI JIKA KLIK TOMBOL TAMBAH DATA (FORM KOSONG)
+      function bukaModalTambah(type) {
+        currentType = type;
+        currentAction = "add";
+        const bodyContainer = document.getElementById("modalBodyDynamic");
+
+        if (type === "skill") {
+          document.getElementById("modalTitle").innerText = "Tambah Skill Baru";
+          bodyContainer.innerHTML = `
+                    <div class="mb-3"><label class="form-label fw-medium">Nama Skill</label><input type="text" class="form-control" name="nama_skill" placeholder="Contoh: Python" required></div>
+                    <div class="mb-3"><label class="form-label fw-medium">Deskripsi</label><textarea class="form-control" name="deskripsi" rows="3" placeholder="Deskripsikan skill Anda..." required></textarea></div>`;
+        } else if (type === "pengalaman") {
+          document.getElementById("modalTitle").innerText =
+            "Tambah Pengalaman Baru";
+          bodyContainer.innerHTML = `
+                    <div class="mb-3"><label class="form-label fw-medium">Rentang Tahun</label><input type="text" class="form-control" name="tahun" placeholder="Contoh: 2024 - Sekarang" required></div>
+                    <div class="mb-3"><label class="form-label fw-medium">Judul Aktivitas</label><input type="text" class="form-control" name="judul" placeholder="Contoh: Junior Web Developer" required></div>
+                    <div class="mb-3"><label class="form-label fw-medium">Kategori / Tipe</label><input type="text" class="form-control" name="tipe" placeholder="Contoh: Full-Time / Magang" required></div>`;
+        } else if (type === "project") {
+          document.getElementById("modalTitle").innerText =
+            "Tambah Project Baru";
+          bodyContainer.innerHTML = `
+                    <div class="mb-3"><label class="form-label fw-medium">Nama Project</label><input type="text" class="form-control" name="nama_project" placeholder="Contoh: Website E-Commerce" required></div>
+                    <div class="mb-3"><label class="form-label fw-medium">Tags / Teknologi (Pisahkan dengan koma)</label><input type="text" class="form-control" name="tags" placeholder="Contoh: HTML, CSS, Flask" required></div>`;
+        }
+        crudModal.show();
+      }
+
+      // FUNGSI JIKA KLIK EDIT DATA (AMBIL DATA KE DATABASE)
+      function bukaModalEdit(type, id) {
+        currentType = type;
+        currentAction = "edit";
+        const bodyContainer = document.getElementById("modalBodyDynamic");
+        bodyContainer.innerHTML =
+          '<div class="text-center py-3"><div class="spinner-border spinner-border-sm text-primary"></div> Memuat...</div>';
+        crudModal.show();
+
+        if (type === "skill") {
+          document.getElementById("modalTitle").innerText =
+            "Edit Kompetensi Keahlian";
+          fetch(`/admin/get-skill/${id}`)
+            .then((res) => res.json())
+            .then((data) => {
+              bodyContainer.innerHTML = `
+                            <input type="hidden" name="skill_id" value="${data.id}">
+                            <div class="mb-3"><label class="form-label fw-medium">Nama Skill</label><input type="text" class="form-control" name="nama_skill" value="${data.nama_skill}"></div>
+                            <div class="mb-3"><label class="form-label fw-medium">Deskripsi</label><textarea class="form-control" name="deskripsi" rows="3">${data.deskripsi}</textarea></div>`;
+            });
+        } else if (type === "pengalaman") {
+          document.getElementById("modalTitle").innerText =
+            "Edit Rekam Pengalaman";
+          fetch(`/admin/get-pengalaman/${id}`)
+            .then((res) => res.json())
+            .then((data) => {
+              bodyContainer.innerHTML = `
+                            <input type="hidden" name="exp_id" value="${data.id}">
+                            <div class="mb-3"><label class="form-label fw-medium">Rentang Tahun</label><input type="text" class="form-control" name="tahun" value="${data.tahun}"></div>
+                            <div class="mb-3"><label class="form-label fw-medium">Judul Aktivitas</label><input type="text" class="form-control" name="judul" value="${data.judul}"></div>
+                            <div class="mb-3"><label class="form-label fw-medium">Kategori / Tipe</label><input type="text" class="form-control" name="tipe" value="${data.tipe}"></div>`;
+            });
+        } else if (type === "project") {
+          document.getElementById("modalTitle").innerText = "Edit Data Project";
+          fetch(`/admin/get-project/${id}`)
+            .then((res) => res.json())
+            .then((data) => {
+              bodyContainer.innerHTML = `
+                            <input type="hidden" name="project_id" value="${data.id}">
+                            <div class="mb-3"><label class="form-label fw-medium">Nama Project</label><input type="text" class="form-control" name="nama_project" value="${data.nama_project}"></div>
+                            <div class="mb-3"><label class="form-label fw-medium">Tags / Teknologi (Pisahkan dengan koma)</label><input type="text" class="form-control" name="tags" value="${data.tags}"></div>`;
+            });
+        }
+      }
+
+      // SUBMIT FORM (OTOMATIS PILIH URL TAMBAH ATAU EDIT)
+      formModal.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        let targetUrl = "";
+
+        if (currentAction === "add") {
+          if (currentType === "skill") targetUrl = "/admin/add-skill";
+          if (currentType === "pengalaman") targetUrl = "/admin/add-pengalaman";
+          if (currentType === "project") targetUrl = "/admin/add-project";
+        } else {
+          if (currentType === "skill") targetUrl = "/admin/update-skill";
+          if (currentType === "pengalaman")
+            targetUrl = "/admin/update-pengalaman";
+          if (currentType === "project") targetUrl = "/admin/update-project";
+        }
+
+        fetch(targetUrl, { method: "POST", body: formData })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.status === "success") {
+              alert(data.message);
+              crudModal.hide();
+              location.reload();
+            } else {
+              alert("Gagal: " + data.message);
+            }
+          });
+      });
+
+      // Submit form khusus Profil (tidak memakai modal)
+      document
+        .getElementById("form-ubah-profil")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          fetch("/admin/update-profil", {
+            method: "POST",
+            body: new FormData(this),
+          })
+            .then((res) => res.json())
+            .then((data) => {
+              if (data.status === "success") alert(data.message);
+            });
+        });
+    </script>
+  </body>
+</html>

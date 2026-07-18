@@ -1,0 +1,199 @@
+{% extends 'admin/dashboard.html' %} {% block content %}
+<div style="
+    font-family: &quot;Poppins&quot;, sans-serif;
+    padding: 20px;
+    background-color: #f8fafc;
+    min-height: 100vh;
+  ">
+    <!-- Header Halaman -->
+    <div style="
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    ">
+        <div>
+            <h2 style="color: #1e293b; margin: 0; font-size: 1.8rem; font-weight: 700">
+                Ubah Profil
+            </h2>
+            <p style="color: #64748b; margin: 5px 0 0 0; font-size: 0.95rem">
+                Perbarui informasi biodata dan akun login Anda
+            </p>
+        </div>
+    </div>
+
+    <!-- Grid Konten Profil -->
+    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 30px">
+        <!-- Kartu Kiri: Foto/Status -->
+        <div style="
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        text-align: center;
+        height: fit-content;
+      ">
+            <div style="
+          width: 120px;
+          height: 120px;
+          background: #e2e8f0;
+          border-radius: 50%;
+          margin: 0 auto 20px auto;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        ">
+                <i class="fa-solid fa-user" style="font-size: 3.5rem; color: #94a3b8"></i>
+            </div>
+            <h3 style="color: #1e293b; margin: 0 0 5px 0; font-size: 1.2rem">
+                Abraham Wasanggai
+            </h3>
+            <span style="
+          background: #dbeafe;
+          color: #1e40af;
+          padding: 5px 15px;
+          border-radius: 50px;
+          font-size: 0.8rem;
+          font-weight: 600;
+        ">Administrator</span
+      >
+      <hr style="border: 0; border-top: 1px solid #f1f5f9; margin: 25px 0" />
+      <p
+        style="
+          color: #64748b;
+          font-size: 0.85rem;
+          text-align: left;
+          line-height: 1.5;
+          margin: 0;
+        "
+      >
+        <i
+          class="fa-solid fa-circle-info"
+          style="color: #3b82f6; margin-right: 5px"
+        ></i>
+        Hak akses admin memungkinkan Anda menambah, mengubah, dan menghapus data
+        portfolio.
+      </p>
+    </div>
+
+    <!-- Kartu Kanan: Form Ubah Data -->
+    <div
+      style="
+        background: #ffffff;
+        padding: 35px;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      "
+    >
+      <form action="#" method="POST">
+        <!-- Group: Nama -->
+        <div style="margin-bottom: 20px; display: flex; flex-direction: column">
+          <label
+            style="
+              color: #475569;
+              font-size: 0.9rem;
+              font-weight: 600;
+              margin-bottom: 8px;
+            "
+            >Nama Lengkap</label
+          >
+          <input
+            type="text"
+            value="Abraham Wasanggai"
+            style="
+              padding: 12px 16px;
+              border: 1px solid #cbd5e1;
+              border-radius: 10px;
+              font-size: 0.95rem;
+              color: #1e293b;
+              outline: none;
+              transition: border 0.3s;
+            "
+            onfocus="this.style.borderColor = '#3b82f6'"
+            onblur="this.style.borderColor = '#cbd5e1'"
+            required
+          />
+        </div>
+
+        <!-- Group: Email -->
+        <div style="margin-bottom: 20px; display: flex; flex-direction: column">
+          <label
+            style="
+              color: #475569;
+              font-size: 0.9rem;
+              font-weight: 600;
+              margin-bottom: 8px;
+            "
+            >Email Admin</label
+          >
+          <input
+            type="email"
+            value="admin@example.com"
+            style="
+              padding: 12px 16px;
+              border: 1px solid #cbd5e1;
+              border-radius: 10px;
+              font-size: 0.95rem;
+              color: #1e293b;
+              outline: none;
+            "
+            onfocus="this.style.borderColor = '#3b82f6'"
+            onblur="this.style.borderColor = '#cbd5e1'"
+            required
+          />
+        </div>
+
+        <!-- Group: Password Baru -->
+        <div style="margin-bottom: 30px; display: flex; flex-direction: column">
+          <label
+            style="
+              color: #475569;
+              font-size: 0.9rem;
+              font-weight: 600;
+              margin-bottom: 8px;
+            "
+            >Password Baru (Kosongkan jika tidak diganti)</label
+          >
+          <input
+            type="password"
+            placeholder="••••••••"
+            style="
+              padding: 12px 16px;
+              border: 1px solid #cbd5e1;
+              border-radius: 10px;
+              font-size: 0.95rem;
+              color: #1e293b;
+              outline: none;
+            "
+            onfocus="this.style.borderColor = '#3b82f6'"
+            onblur="this.style.borderColor = '#cbd5e1'"
+          />
+        </div>
+
+        <!-- Button Action -->
+        <div style="display: flex; gap: 15px; justify-content: flex-end">
+          <button
+            type="submit"
+            style="
+              background: #2563eb;
+              color: #ffffff;
+              border: none;
+              padding: 12px 30px;
+              border-radius: 10px;
+              font-size: 0.95rem;
+              font-weight: 600;
+              cursor: pointer;
+              transition: background 0.2s;
+            "
+            onmouseover="this.style.background = '#1d4ed8'"
+            onmouseout="this.style.background = '#2563eb'"
+          >
+            <i class="fa-solid fa-floppy-disk" style="margin-right: 8px"></i>
+            Simpan Perubahan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

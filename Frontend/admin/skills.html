@@ -1,0 +1,86 @@
+{% extends 'Frontend/admin/base.html' %} {% block title %}Kelola Kehasilan - Porto Admin{% endblock %} {% block extra_css %}
+<style>
+    .skills-section {
+        padding: 20px;
+        text-align: center;
+    }
+    
+    .skills-title {
+        font-size: 2.5rem;
+        color: #0f172a;
+        margin-bottom: 5px;
+        font-weight: 700;
+    }
+    
+    .skills-underline {
+        width: 50px;
+        height: 4px;
+        background-color: #2563eb;
+        margin: 0 auto 40px auto;
+        border-radius: 2px;
+    }
+    
+    .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 25px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .skill-card {
+        background: #ffffff;
+        border: 1px solid #f1f5f9;
+        border-radius: 16px;
+        padding: 30px 20px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .skill-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+    
+    .icon-box {
+        width: 70px;
+        height: 70px;
+        margin: 0 auto 20px auto;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+    }
+    
+    .skill-card h3 {
+        font-size: 1.25rem;
+        margin-bottom: 12px;
+        font-weight: 600;
+    }
+    
+    .skill-card p {
+        font-size: 0.9rem;
+        color: #64748b;
+        line-height: 1.6;
+    }
+</style>
+{% endblock %} {% block content %}
+<div class="skills-section">
+    <h1 class="skills-title">Keahlian</h1>
+    <div class="skills-underline"></div>
+
+    <div class="skills-grid">
+        {% for s in skills %}
+        <div class="skill-card">
+            <!-- Membuat warna background soft transparan mengikuti warna ikon -->
+            <div class="icon-box" style="background-color: {{ s.color }}15; color: {{ s.color }};">
+                <i class="{{ s.icon }}"></i>
+            </div>
+            <h3 style="color: {{ s.color }};">{{ s.title }}</h3>
+            <p>{{ s.desc }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

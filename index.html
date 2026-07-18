@@ -1,0 +1,1182 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portofolio Profesional Saya</title>
+    <!-- Hubungkan ke CSS Utama -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='utama/css/style.css') }}" />
+    <!-- FontAwesome untuk Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+    <!-- NAVIGASI -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo"><span>Bram</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li>
+                    <a href="/login" class="btn-login-nav"><i class="fa-solid fa-lock"></i> Admin</a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-section">
+      <div class="hero-content">
+        <h3>Halo, Nama Saya</h3>
+        <h1>Abraham Wasanggai</h1>
+        <p>Saya mahasiswa IT yang senang mempelajari dunia web development.</p>
+        <a href="#about" class="btn-hero">Jelajahi Profil</a>
+        </div>
+        </section>
+
+        <!-- ================= SECTION TENTANG SAYA REFERENSI BARU ================= -->
+        <section id="about" style="padding: 80px 20px; background-color: #ffffff">
+            <style>
+                .about-section-wrapper {
+                    max-width: 1100px;
+                    margin: 0 auto;
+                    text-align: center;
+                }
+                
+                .about-main-title {
+                    font-size: 2.8rem;
+                    color: #0f172a;
+                    margin-bottom: 5px;
+                    font-weight: 700;
+                    font-family: "Poppins", sans-serif;
+                }
+                
+                .about-main-underline {
+                    width: 60px;
+                    height: 4px;
+                    background-color: #2563eb;
+                    margin: 0 auto 50px auto;
+                    border-radius: 2px;
+                }
+                
+                .about-container {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 60px;
+                    text-align: left;
+                }
+                
+                .about-photo-wrapper {
+                    flex: 1;
+                    position: relative;
+                    max-width: 320px;
+                }
+                
+                .about-photo-box {
+                    background-color: #e0ecff;
+                    border-radius: 24px;
+                    padding: 0;
+                    overflow: hidden;
+                    box-shadow: 0 15px 35px rgba(37, 99, 235, 0.15);
+                    aspect-ratio: 1 / 1;
+                    display: flex;
+                    align-items: flex-end;
+                    justify-content: center;
+                    position: relative;
+                }
+                
+                .about-photo {
+                    width: 100%;
+                    height: auto;
+                    object-fit: cover;
+                }
+                
+                .about-badge {
+                    position: absolute;
+                    bottom: 20px;
+                    right: 15px;
+                    background-color: #2563eb;
+                    color: #ffffff;
+                    padding: 6px 14px;
+                    border-radius: 8px;
+                    font-size: 0.85rem;
+                    font-weight: 600;
+                    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+                    font-family: "Poppins", sans-serif;
+                }
+                
+                .about-content {
+                    flex: 1.5;
+                }
+                
+                .about-sub-title {
+                    font-size: 1.8rem;
+                    color: #2563eb;
+                    font-weight: 600;
+                    margin-bottom: 20px;
+                    font-family: "Poppins", sans-serif;
+                }
+                
+                .about-text {
+                    font-size: 1rem;
+                    color: #475569;
+                    line-height: 1.8;
+                    margin-bottom: 25px;
+                }
+                
+                .about-info-list {
+                    list-style: none;
+                    padding: 0;
+                    margin: 0 0 35px 0;
+                }
+                
+                .about-info-item {
+                    display: flex;
+                    align-items: center;
+                    gap: 15px;
+                    margin-bottom: 12px;
+                    font-size: 0.95rem;
+                    color: #334155;
+                }
+                
+                .about-info-item i {
+                    color: #2563eb;
+                    font-size: 1.1rem;
+                    width: 20px;
+                    text-align: center;
+                }
+                
+                .btn-contact-me {
+                    display: inline-block;
+                    background-color: #2563eb;
+                    color: #ffffff;
+                    padding: 12px 28px;
+                    border-radius: 50px;
+                    font-weight: 600;
+                    text-decoration: none;
+                    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+                    transition: all 0.3s ease;
+                    font-family: "Poppins", sans-serif;
+                }
+                
+                .btn-contact-me:hover {
+                    background-color: #1d4ed8;
+                    transform: translateY(-2px);
+                    box-shadow: 0 12px 24px rgba(37, 99, 235, 0.4);
+                }
+                
+                @media (max-width: 768px) {
+                    .about-container {
+                        flex-direction: column;
+                        text-align: center;
+                        gap: 40px;
+                    }
+                    .about-photo-wrapper {
+                        margin: 0 auto;
+                    }
+                    .about-info-item {
+                        justify-content: center;
+                    }
+                }
+            </style>
+
+            <div class="about-section-wrapper">
+                <h1 class="about-main-title">Tentang Saya</h1>
+                <div class="about-main-underline"></div>
+
+                <div class="about-container">
+                    <!-- 1. KOLOM FOTO AVATAR DENGAN BADGE -->
+                    <div class="about-photo-wrapper">
+                        <div class="about-photo-box">
+                            <img src="{{ url_for('static', filename='img/bamo.jpg') }}" alt="foto profil" class="about-photo" />
+                            <div class="about-badge">Web Developer</div>
+                        </div>
+                    </div>
+
+                    <!-- 2. KOLOM RAGAM KONTEN & DETAIL INFO -->
+                    <div class="about-content">
+                        <h2 class="about-sub-title">Web Developer</h2>
+                        <p class="about-text">
+                            Saya adalah seorang mahasiswa IT yang sedang berfokus belajar mengenai pengembangan website. Saya memiliki kemampuan yang cukup dalam web development serta sedikit menguasai bahasa pemrograman dan teknologi seperti HTML, CSS, JavaScript, dan Python untuk
+                            membangun fungsionalitas aplikasi web.
+                        </p>
+
+                        <!-- List Info Kontak dengan Ikon -->
+                        <ul class="about-info-list">
+                            <li class="about-info-item">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span>Salatiga, Salatiga, Indonesia</span>
+                            </li>
+                            <li class="about-info-item">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span>bamwasanggai@gmail.com</span>
+                            </li>
+                            <li class="about-info-item">
+                                <i class="fa-solid fa-phone"></i>
+                                <span>+62 81337654406</span>
+                            </li>
+                        </ul>
+
+                        <!-- Tombol Aksi Akhir -->
+                        <a href="#contact" class="btn-contact-me">Hubungi Saya</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section id="skills" style="padding: 60px 20px; text-align: center; background-color: #f8fafc">
+            <style>
+                .skills-title {
+                    font-size: 2.5rem;
+                    color: #0f172a;
+                    margin-bottom: 5px;
+                    font-weight: 700;
+                    font-family: "Poppins", sans-serif;
+                }
+                
+                .skills-underline {
+                    width: 50px;
+                    height: 4px;
+                    background-color: #2563eb;
+                    margin: 0 auto 40px auto;
+                    border-radius: 2px;
+                }
+                
+                .skills-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                    gap: 25px;
+                    max-width: 1200px;
+                    margin: 0 auto;
+                    padding: 0 10px;
+                }
+                
+                .skill-card {
+                    background: #ffffff;
+                    border: 1px solid #e2e8f0;
+                    border-radius: 16px;
+                    padding: 35px 24px;
+                    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+                    transition: transform 0.3s ease, box-shadow 0.3s ease;
+                }
+                
+                .skill-card:hover {
+                    transform: translateY(-5px);
+                    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+                }
+                
+                .icon-box {
+                    width: 75px;
+                    height: 75px;
+                    margin: 0 auto 24px auto;
+                    border-radius: 16px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 2.2rem;
+                }
+                
+                .skill-card h3 {
+                    font-size: 1.35rem;
+                    margin-bottom: 12px;
+                    font-weight: 600;
+                    font-family: "Poppins", sans-serif;
+                }
+                
+                .skill-card p {
+                    font-size: 0.95rem;
+                    color: #64748b;
+                    line-height: 1.6;
+                    margin: 0;
+                }
+            </style>
+
+            <h1 class="skills-title">Keahlian</h1>
+            <div class="skills-underline"></div>
+
+            <div class="skills-grid">
+                <!-- Card 1: HTML & CSS -->
+                <div class="skill-card">
+                    <div class="icon-box" style="background-color: #e34c2615; color: #e34c26">
+                        <i class="fa-brands fa-html5"></i>
+                    </div>
+                    <h3 style="color: #e34c26">HTML & CSS</h3>
+                    <p>
+                        Menyusun struktur dasar dan desain tampilan website yang rapi dan responsif.
+                    </p>
+                </div>
+
+                <!-- Card 2: JavaScript -->
+                <div class="skill-card">
+                    <div class="icon-box" style="background-color: #f7df1e15; color: #d9b800">
+                        <i class="fa-brands fa-js"></i>
+                    </div>
+                    <h3 style="color: #d9b800">JavaScript</h3>
+                    <p>
+                        Membuat website menjadi interaktif dengan logika dinamis dan manipulasi DOM.
+                    </p>
+                </div>
+
+                <!-- Card 3: Python -->
+                <div class="skill-card">
+                    <div class="icon-box" style="background-color: #3776ab15; color: #3776ab">
+                        <i class="fa-brands fa-python"></i>
+                    </div>
+                    <h3 style="color: #3776ab">Python</h3>
+                    <p>
+                        Logika pemrograman dan fungsionalitas sistem untuk kebutuhan backend aplikasi.
+                    </p>
+                </div>
+
+                <!-- Card 4: Web Development -->
+                <div class="skill-card">
+                    <div class="icon-box" style="background-color: #007acc15; color: #007acc">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3 style="color: #007acc">Web Development</h3>
+                    <p>
+                        Integrasi keseluruhan komponen untuk membangun website yang fungsional dan lengkap.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION PENGALAMAN DARK MODE NEO-BLUE ================= -->
+        <section id="experience" style="padding: 80px 20px; background-color: #0f172a; min-height: 100vh">
+            <style>
+                .exp-section-wrapper {
+                    max-width: 900px;
+                    margin: 0 auto;
+                    font-family: "Poppins", sans-serif;
+                }
+                
+                .exp-title {
+                    font-size: 2.8rem;
+                    color: #ffffff;
+                    margin-bottom: 5px;
+                    font-weight: 700;
+                    text-align: center;
+                }
+                
+                .exp-underline {
+                    width: 60px;
+                    height: 4px;
+                    background-color: #3b82f6;
+                    margin: 0 auto 60px auto;
+                    border-radius: 2px;
+                    box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+                }
+                
+                .timeline-container {
+                    position: relative;
+                    padding-left: 50px;
+                    margin-top: 40px;
+                }
+                
+                .timeline-line {
+                    position: absolute;
+                    left: 18px;
+                    top: 10px;
+                    bottom: 10px;
+                    width: 4px;
+                    background: linear-gradient(to bottom, #3b82f6, #1d4ed8);
+                    border-radius: 2px;
+                    box-shadow: 0 0 8px rgba(59, 130, 246, 0.4);
+                }
+                
+                .timeline-item {
+                    position: relative;
+                    margin-bottom: 40px;
+                }
+                
+                .timeline-badge {
+                    position: absolute;
+                    left: -44px;
+                    top: 20px;
+                    width: 24px;
+                    height: 24px;
+                    background-color: #0f172a;
+                    border: 4px solid #3b82f6;
+                    border-radius: 50%;
+                    z-index: 2;
+                    box-shadow: 0 0 12px #3b82f6;
+                }
+                
+                .timeline-card {
+                    background: rgba(30, 41, 59, 0.7);
+                    backdrop-filter: blur(8px);
+                    border: 1px solid rgba(255, 255, 255, 0.05);
+                    border-radius: 18px;
+                    padding: 30px;
+                    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+                    transition: all 0.3s ease;
+                }
+                
+                .timeline-card:hover {
+                    transform: translateY(-4px);
+                    border-color: rgba(59, 130, 246, 0.4);
+                    box-shadow: 0 15px 35px rgba(37, 99, 235, 0.15);
+                }
+                
+                .badge-year {
+                    display: inline-block;
+                    background-color: rgba(59, 130, 246, 0.15);
+                    color: #60a5fa;
+                    padding: 6px 16px;
+                    border-radius: 50px;
+                    font-size: 0.85rem;
+                    font-weight: 600;
+                    margin-bottom: 15px;
+                    border: 1px solid rgba(96, 165, 250, 0.2);
+                }
+                
+                .exp-job-title {
+                    font-size: 1.4rem;
+                    color: #ffffff;
+                    font-weight: 600;
+                    margin: 0 0 5px 0;
+                }
+                
+                .exp-subtitle {
+                    font-size: 0.95rem;
+                    color: #94a3b8;
+                    margin: 0 0 20px 0;
+                    font-weight: 400;
+                }
+                
+                .exp-list {
+                    list-style: none;
+                    padding: 0;
+                    margin: 0;
+                }
+                
+                .exp-list-item {
+                    position: relative;
+                    padding-left: 20px;
+                    margin-bottom: 10px;
+                    color: #cbd5e1;
+                    font-size: 0.95rem;
+                    line-height: 1.6;
+                }
+                
+                .exp-list-item::before {
+                    content: "•";
+                    position: absolute;
+                    left: 0;
+                    color: #3b82f6;
+                    font-size: 1.2rem;
+                    top: -2px;
+                }
+                
+                @media (max-width: 768px) {
+                    .timeline-container {
+                        padding-left: 35px;
+                    }
+                    .timeline-line {
+                        left: 12px;
+                    }
+                    .timeline-badge {
+                        left: -33px;
+                        width: 20px;
+                        height: 20px;
+                        border-width: 3px;
+                    }
+                    .timeline-card {
+                        padding: 20px;
+                    }
+                }
+            </style>
+
+            <div class="exp-section-wrapper">
+                <h1 class="exp-title">Pengalaman Saya</h1>
+                <div class="exp-underline"></div>
+
+                <div class="timeline-container">
+                    <div class="timeline-line"></div>
+
+                    <!-- Item 1: Aplikasi Laundry Shabria -->
+                    <div class="timeline-item">
+                        <div class="timeline-badge"></div>
+                        <div class="timeline-card">
+                            <span class="badge-year">2025 – Sekarang</span>
+                            <h3 class="exp-job-title">Aplikasi Laundry Shabria</h3>
+                            <p class="exp-subtitle">Project Kelompok – Tim Kelas</p>
+                            <ul class="exp-list">
+                                <li class="exp-list-item">
+                                    Membangun aplikasi manajemen laundry sederhana bersama tim kelompok kelas
+                                </li>
+                                <li class="exp-list-item">
+                                    Merancangkan antarmuka pencatatan pelanggan, order, dan status cucian
+                                </li>
+                                <li class="exp-list-item">
+                                    Berkontribusi pada pengembangan fitur frontend menggunakan HTML, CSS, dan JavaScript
+                                </li>
+                                <li class="exp-list-item">
+                                    Berkolaborasi dalam pembagian tugas dan integrasi fitur antar anggota tim
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Item 2: Website Tugas Individual -->
+                    <div class="timeline-item">
+                        <div class="timeline-badge"></div>
+                        <div class="timeline-card">
+                            <span class="badge-year">2024 – 2025</span>
+                            <h3 class="exp-job-title">Website Tugas Individual</h3>
+                            <p class="exp-subtitle">Proyek Mandiri – Tugas Kelas</p>
+                            <ul class="exp-list">
+                                <li class="exp-list-item">
+                                    Membuat website sederhana secara mandiri sebagai pemenuhan tugas kelas
+                                </li>
+                                <li class="exp-list-item">
+                                    Menerapkan HTML dan CSS untuk membangun struktur dan tampilan halaman
+                                </li>
+                                <li class="exp-list-item">
+                                    Menambahkan interaktivitas dasar menggunakan JavaScript
+                                </li>
+                                <li class="exp-list-item">
+                                    Mengembangkan kemampuan problem-solving melalui proses pembuatan proyek nyata
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION PROYEK SAYA (DARK MODE 3 KOLOM) ================= -->
+        <section id="projects" style="padding: 80px 20px; background-color: #0f172a">
+            <style>
+                .proj-section-wrapper {
+                    max-width: 1200px;
+                    margin: 0 auto;
+                    font-family: "Poppins", sans-serif;
+                }
+                /* Grid Layout Menjadi 3 Kolom Berdampingan */
+                
+                .projects-grid {
+                    display: grid;
+                    grid-template-columns: repeat(3, 1fr);
+                    gap: 30px;
+                    margin-top: 40px;
+                }
+                /* Desain Card Gelap Estetik */
+                
+                .project-card {
+                    background: rgba(30, 41, 59, 0.7);
+                    backdrop-filter: blur(8px);
+                    border: 1px solid rgba(255, 255, 255, 0.05);
+                    border-radius: 20px;
+                    overflow: hidden;
+                    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+                    display: flex;
+                    flex-direction: column;
+                    transition: all 0.3s ease;
+                }
+                
+                .project-card:hover {
+                    transform: translateY(-6px);
+                    border-color: rgba(59, 130, 246, 0.4);
+                    box-shadow: 0 20px 40px rgba(37, 99, 235, 0.15);
+                }
+                /* Bagian Atas Card (Tempat Ikon/Gambar) */
+                
+                .project-image-box {
+                    background: linear-gradient( 135deg, rgba(30, 41, 59, 0.5), rgba(15, 23, 42, 0.8));
+                    height: 180px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                    position: relative;
+                }
+                
+                .project-icon-large {
+                    font-size: 4rem;
+                    filter: drop-shadow(0 0 15px rgba(59, 130, 246, 0.3));
+                }
+                /* Bagian Isi Konten Teks */
+                
+                .project-body {
+                    padding: 25px;
+                    display: flex;
+                    flex-direction: column;
+                    flex-grow: 1;
+                }
+                
+                .project-title-text {
+                    font-size: 1.35rem;
+                    color: #ffffff;
+                    font-weight: 600;
+                    margin: 0 0 12px 0;
+                }
+                
+                .project-desc-text {
+                    font-size: 0.92rem;
+                    color: #94a3b8;
+                    line-height: 1.6;
+                    margin: 0 0 20px 0;
+                    flex-grow: 1;
+                    /* Biar tinggi teks seimbang otomatis */
+                }
+                /* Bagian Tag Teknologi */
+                
+                .project-tags {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 8px;
+                    margin-bottom: 25px;
+                }
+                
+                .tag-item {
+                    font-size: 0.78rem;
+                    font-weight: 500;
+                    padding: 4px 12px;
+                    border-radius: 50px;
+                    border: 1px solid rgba(255, 255, 255, 0.08);
+                }
+                /* Bagian Tombol Aksi di Bawah Card */
+                
+                .project-buttons {
+                    display: flex;
+                    gap: 12px;
+                }
+                
+                .btn-proj {
+                    flex: 1;
+                    padding: 10px 16px;
+                    border-radius: 50px;
+                    font-size: 0.88rem;
+                    font-weight: 600;
+                    text-decoration: none;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 8px;
+                    transition: all 0.2s ease;
+                }
+                
+                .btn-proj-demo {
+                    background-color: #2563eb;
+                    color: #ffffff;
+                    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+                }
+                
+                .btn-proj-demo:hover {
+                    background-color: #1d4ed8;
+                    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+                }
+                
+                .btn-proj-code {
+                    background-color: transparent;
+                    color: #ffffff;
+                    border: 1px solid rgba(255, 255, 255, 0.2);
+                }
+                
+                .btn-proj-code:hover {
+                    background-color: rgba(255, 255, 255, 0.05);
+                    border-color: #ffffff;
+                }
+                /* Responsive Layar Tablet dan HP */
+                
+                @media (max-width: 992px) {
+                    .projects-grid {
+                        grid-template-columns: repeat(2, 1fr);
+                    }
+                }
+                
+                @media (max-width: 680px) {
+                    .projects-grid {
+                        grid-template-columns: 1fr;
+                    }
+                }
+            </style>
+
+            <!-- Cari bagian ini di dalam section projects, lalu ganti baris h1-nya -->
+            <div class="proj-section-wrapper">
+                <h1 class="section-title" style="color: #ffffff !important">
+                    Proyek Saya
+                </h1>
+                <div class="section-underline"></div>
+
+                ...
+
+                <div class="projects-grid">
+                    <!-- CARD 1: WEBSITE TUGAS KELAS -->
+                    <div class="project-card">
+                        <div class="project-image-box">
+                            <!-- Ikon Bola Dunia Biru Neon -->
+                            <i class="fa-solid fa-earth-americas project-icon-large" style="color: #60a5fa"></i>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title-text">Website Tugas Kelas</h3>
+                            <p class="project-desc-text">
+                                Aplikasi web interaktif sederhana berbasis JavaScript yang dibangun sebagai proyek tugas kelas. Menampilkan fitur manipulasi DOM dinamis dan desain antarmuka yang responsif.
+                            </p>
+                            <div class="project-tags">
+                                <span class="tag-item" style="background: rgba(59, 130, 246, 0.1); color: #60a5fa">JavaScript</span
+                >
+                <span
+                  class="tag-item"
+                  style="background: rgba(239, 68, 68, 0.1); color: #f87171"
+                  >HTML</span
+                >
+                <span
+                  class="tag-item"
+                  style="background: rgba(16, 185, 129, 0.1); color: #34d399"
+                  >CSS</span
+                >
+              </div>
+              <div class="project-buttons">
+                <a href="#" class="btn-proj btn-proj-demo"
+                  ><i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  Demo</a
+                >
+                <a href="#" class="btn-proj btn-proj-code"
+                  ><i class="fa-solid fa-code"></i> Code</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 2: ANALISIS LOGIKA WEB -->
+          <div class="project-card">
+            <div class="project-image-box">
+              <!-- Ikon Grafik Statistik -->
+              <i
+                class="fa-solid fa-chart-simple project-icon-large"
+                style="color: #a855f7"
+              ></i>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title-text">Analisis Logika Web</h3>
+              <p class="project-desc-text">
+                Sistem sederhana untuk menganalisis data user atau alur web
+                menggunakan Python. Membantu memahami pola perilaku pengguna dan
+                menghasilkan laporan berbasis data.
+              </p>
+              <div class="project-tags">
+                <span
+                  class="tag-item"
+                  style="background: rgba(168, 85, 247, 0.1); color: #c084fc"
+                  >Python</span
+                >
+                <span
+                  class="tag-item"
+                  style="background: rgba(234, 179, 8, 0.1); color: #facc15"
+                  >Analysis</span
+                >
+              </div>
+              <div class="project-buttons">
+                <a href="#" class="btn-proj btn-proj-demo"
+                  ><i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  Demo</a
+                >
+                <a href="#" class="btn-proj btn-proj-code"
+                  ><i class="fa-solid fa-code"></i> Code</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 3: APLIKASI LAUNDRY SHABRIA (PROJECT BARU) -->
+          <div class="project-card">
+            <div class="project-image-box">
+              <!-- Ikon Mesin Cuci / Proses (Bisa diganti sesuai keinginan) -->
+              <i
+                class="fa-solid fa-soap project-icon-large"
+                style="color: #06b6d4"
+              ></i>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title-text">Aplikasi Laundry Shabria</h3>
+              <p class="project-desc-text">
+                Membangun aplikasi manajemen laundry sederhana bersama tim
+                kelompok di kelas. Berfungsi mencatat transaksi pelanggan,
+                pengelolaan status cucian, serta manajemen orderan tim.
+              </p>
+              <div class="project-tags">
+                <span
+                  class="tag-item"
+                  style="background: rgba(6, 182, 212, 0.1); color: #22d3ee"
+                  >Team Project</span
+                >
+                <span
+                  class="tag-item"
+                  style="background: rgba(16, 185, 129, 0.1); color: #34d399"
+                  >Web App</span
+                >
+                <span
+                  class="tag-item"
+                  style="background: rgba(249, 115, 22, 0.1); color: #ffedd5"
+                  >Python</span
+                >
+              </div>
+              <div class="project-buttons">
+                <a href="#" class="btn-proj btn-proj-demo"
+                  ><i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  Demo</a
+                >
+                <a href="#" class="btn-proj btn-proj-code"
+                  ><i class="fa-solid fa-code"></i> Code</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ================= 1. TOMBOL HUBUNGI SAYA (STANDALONE TANPA BOX PANJANG) ================= -->
+    <button
+      id="btn-trigger-contact"
+      onclick="toggleContactForm()"
+      style="
+        display: block;
+        margin: 40px auto; /* Membuat tombol ke tengah & memberi jarak ideal dari proyek di atasnya */
+        background-color: #2563eb;
+        color: #ffffff;
+        border: none;
+        border-radius: 50px;
+        padding: 16px 45px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: &quot;Poppins&quot;, sans-serif;
+        box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+        transition: all 0.3s ease;
+      "
+    >
+      <i class="fa-solid fa-envelope" style="margin-right: 10px"></i> Hubungi
+      Saya
+    </button>
+
+    <!-- ================= 2. SECTION FORM HUBUNGI SAYA (TOGGLE SYSTEM) ================= -->
+    <section
+      id="contact"
+      style="
+        display: none;
+        padding: 80px 20px;
+        background-color: #0b0f19;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      "
+    >
+      <style>
+        .contact-section-wrapper {
+          max-width: 650px;
+          margin: 0 auto;
+          font-family: "Poppins", sans-serif;
+        }
+        .contact-desc {
+          text-align: center;
+          color: #94a3b8;
+          font-size: 1rem;
+          margin-bottom: 40px;
+          line-height: 1.6;
+        }
+        .contact-form-card {
+          background: rgba(30, 41, 59, 0.7);
+          backdrop-filter: blur(8px);
+          border: 1px solid rgba(255, 255, 255, 0.05);
+          border-radius: 20px;
+          padding: 40px;
+          box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+        .form-group {
+          margin-bottom: 25px;
+          display: flex;
+          flex-direction: column;
+          text-align: left;
+        }
+        .form-label {
+          color: #ffffff;
+          font-size: 0.95rem;
+          font-weight: 500;
+          margin-bottom: 8px;
+        }
+        .form-input {
+          background-color: rgba(15, 23, 42, 0.6);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+          border-radius: 12px;
+          padding: 14px 18px;
+          color: #ffffff;
+          font-size: 0.95rem;
+          transition: all 0.3s ease;
+        }
+        .form-input::placeholder {
+          color: #475569;
+        }
+        .form-input:focus {
+          outline: none;
+          border-color: #3b82f6;
+          background-color: rgba(15, 23, 42, 0.8);
+          box-shadow: 0 0 10px rgba(59, 130, 246, 0.25);
+        }
+        .btn-submit-contact {
+          width: 100%;
+          background-color: #2563eb;
+          color: #ffffff;
+          border: none;
+          border-radius: 50px;
+          padding: 14px;
+          font-size: 1rem;
+          font-weight: 600;
+          cursor: pointer;
+          box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+          transition: all 0.3s ease;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+        }
+        .btn-submit-contact:hover {
+          background-color: #1d4ed8;
+          transform: translateY(-2px);
+        }
+        .btn-submit-contact:disabled {
+          background-color: #475569;
+          cursor: not-allowed;
+          transform: none;
+          box-shadow: none;
+        }
+        html {
+          scroll-behavior: smooth;
+        }
+      </style>
+
+      <div class="contact-section-wrapper">
+        <h1
+          class="section-title"
+          style="
+            color: #ffffff !important;
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+          "
+        >
+          Hubungi Saya
+        </h1>
+        <div
+          class="section-underline"
+          style="
+            width: 60px;
+            height: 4px;
+            background-color: #3b82f6;
+            margin: 0 auto 30px auto;
+            border-radius: 2px;
+          "
+        ></div>
+        <p class="contact-desc">
+          Tertarik untuk berkolaborasi atau punya pertanyaan? Silakan kirim
+          pesan di bawah ini.
+        </p>
+
+        <div class="contact-form-card">
+          <!-- Menggunakan ID agar mudah di-target Javascript -->
+          <form id="contact-form">
+            <div class="form-group">
+              <label class="form-label">Nama Anda</label>
+              <input
+                type="text"
+                name="from_name"
+                id="from_name"
+                class="form-input"
+                placeholder="Masukkan nama lengkap Anda"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Anda</label>
+              <input
+                type="email"
+                name="reply_to"
+                id="reply_to"
+                class="form-input"
+                placeholder="email@example.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Pesan Anda</label>
+              <textarea
+                name="message"
+                id="message"
+                class="form-input"
+                rows="5"
+                placeholder="Tuliskan pesan Anda di sini..."
+                style="resize: none"
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="btn-submit-contact" id="btn-submit">
+              <i class="fa-solid fa-paper-plane" id="btn-icon"></i>
+              <span id="btn-text">Kirim Pesan</span>
+                                </button>
+                                </form>
+                            </div>
+                        </div>
+        </section>
+
+        <!-- ================= 3. SCRIPT UNTUK INTEGRASI EMAILJS ================= -->
+        <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+        <script type="text/javascript">
+            (function() {
+                // Masukkan Public Key EmailJS kamu di sini
+                emailjs.init({
+                    publicKey: "YOUR_PUBLIC_KEY",
+                });
+            })();
+
+            document
+                .getElementById("contact-form")
+                .addEventListener("submit", function(event) {
+                    event.preventDefault();
+
+                    const btnSubmit = document.getElementById("btn-submit");
+                    const btnText = document.getElementById("btn-text");
+                    const btnIcon = document.getElementById("btn-icon");
+
+                    // Ubah tombol ke state loading saat pengiriman sedang diproses
+                    btnSubmit.disabled = true;
+                    btnText.innerText = "Mengirim...";
+                    btnIcon.className = "fa-solid fa-spinner fa-spin"; // Tambah animasi loading berputar
+
+                    // Kirim form data langsung ke EmailJS
+                    // Masukkan Service ID dan Template ID kamu di sini
+                    emailjs.sendForm("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", this).then(
+                        () => {
+                            alert("Pesan Anda berhasil terkirim langsung ke email Bram!");
+                            document.getElementById("contact-form").reset(); // Mengosongkan form kembali
+
+                            // Kembalikan state tombol
+                            btnSubmit.disabled = false;
+                            btnText.innerText = "Kirim Pesan";
+                            btnIcon.className = "fa-solid fa-paper-plane";
+                        },
+                        (error) => {
+                            alert(
+                                "Gagal mengirim pesan, silakan coba beberapa saat lagi. Error: " +
+                                JSON.stringify(error),
+                            );
+
+                            // Kembalikan state tombol jika gagal
+                            btnSubmit.disabled = false;
+                            btnText.innerText = "Kirim Pesan";
+                            btnIcon.className = "fa-solid fa-paper-plane";
+                        },
+                    );
+                });
+        </script>
+        <!-- ================= 3. FOOTER TERPISAH (KONTRAST ABU-ABU GELAP SLATE) ================= -->
+        <footer style="
+        background-color: #1e293b; /* Warna terpisah tegas dari background form */
+        padding: 50px 20px;
+        text-align: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+      ">
+            <style>
+                .footer-logo {
+                    font-size: 1.8rem;
+                    font-weight: 700;
+                    color: #ffffff;
+                    margin-bottom: 20px;
+                    letter-spacing: 1px;
+                    font-family: "Poppins", sans-serif;
+                }
+                
+                .social-links {
+                    display: flex;
+                    justify-content: center;
+                    gap: 25px;
+                    margin-bottom: 25px;
+                }
+                
+                .social-links a {
+                    color: #94a3b8;
+                    font-size: 1.5rem;
+                    transition: all 0.3s ease;
+                }
+                
+                .social-links a:hover {
+                    color: #3b82f6;
+                    transform: translateY(-3px);
+                }
+                
+                .copyright {
+                    color: #64748b;
+                    font-size: 0.88rem;
+                    font-family: "Poppins", sans-serif;
+                }
+            </style>
+
+            <div class="footer-logo">Bram.</div>
+
+            <div class="social-links">
+                <!-- Jangan lupa isi tanda # dengan link medsos kamu -->
+                <a href="https://github.com/682024604-creator" target="_blank"><i class="fa-brands fa-github"></i
+        ></a>
+                <a href="https://linkedin.com/in/username-kamu" target="_blank"><i class="fa-brands fa-linkedin"></i
+        ></a>
+                <a href="https://www.instagram.com/abangwasanggai___19/" target="_blank"><i class="fa-brands fa-instagram"></i
+        ></a>
+                <a href="https://www.facebook.com/abraham.wasanggai.3" target="_blank"><i class="fa-brands fa-facebook-f"></i
+        ></a>
+            </div>
+
+            <div class="copyright">
+                &copy; 2026 Abraham Wasanggai. All Rights Reserved.
+            </div>
+        </footer>
+
+        <!-- ================= 4. LOGIKA JAVASCRIPT TOGGLE ================= -->
+        <script>
+            function toggleContactForm() {
+                var contactSection = document.getElementById("contact");
+                var triggerBtn = document.getElementById("btn-trigger-contact");
+
+                if (
+                    contactSection.style.display === "none" ||
+                    contactSection.style.display === ""
+                ) {
+                    // Tampilkan form
+                    contactSection.style.display = "block";
+                    setTimeout(function() {
+                        contactSection.style.opacity = "1";
+                        contactSection.scrollIntoView({
+                            behavior: "smooth"
+                        });
+                    }, 50);
+
+                    // Ubah tombol utama saat form terbuka
+                    triggerBtn.innerHTML = '<i class="fa-solid fa-xmark"></i> Tutup Form';
+                    triggerBtn.style.backgroundColor = "#ef4444";
+                    triggerBtn.style.boxShadow = "0 8px 25px rgba(239, 68, 68, 0.4)";
+                } else {
+                    // Sembunyikan form
+                    contactSection.style.opacity = "0";
+                    setTimeout(function() {
+                        contactSection.style.display = "none";
+                    }, 500);
+
+                    // Kembalikan tombol ke biru semula
+                    triggerBtn.innerHTML =
+                        '<i class="fa-solid fa-envelope"></i> Hubungi Saya';
+                    triggerBtn.style.backgroundColor = "#2563eb";
+                    triggerBtn.style.boxShadow = "0 8px 25px rgba(37, 99, 235, 0.4)";
+                }
+            }
+        </script>
+</body>
+
+</html>

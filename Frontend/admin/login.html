@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Admin - Portofolio</title>
+    <!-- Hubungkan ke CSS Login -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='admin/css/login.css') }}"
+    />
+    <!-- FontAwesome untuk icon menarik -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+
+  <body class="login-body">
+    <div class="login-container">
+      <div class="login-header">
+        <i class="fa-solid fa-user-shield login-icon"></i>
+        <h2>Admin Login</h2>
+        <p>Silakan masuk ke panel kontrol portofolio Anda</p>
+      </div>
+
+      <!-- Menampilkan pesan error/alert dari Flask jika login gagal -->
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %} {% for category, message in messages %}
+      <div class="alert alert-{{ category }}">
+        <i class="fa-solid fa-triangle-exclamation"></i> {{ message }}
+      </div>
+      {% endfor %} {% endif %} {% endwith %}
+
+      <form action="/login" method="POST" class="login-form">
+        <div class="input-group">
+          <label for="username"
+            ><i class="fa-solid fa-user"></i> Username</label
+          >
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Masukkan username admin"
+            required
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="password"
+            ><i class="fa-solid fa-lock"></i> Password</label
+          >
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Masukkan password"
+            required
+          />
+        </div>
+
+        <button type="submit" class="btn-login-submit">Masuk Sekarang</button>
+      </form>
+
+      <div class="login-footer">
+        <a href="/" class="back-link"
+          ><i class="fa-solid fa-arrow-left"></i> Kembali ke Website</a
+        >
+      </div>
+    </div>
+  </body>
+</html>
